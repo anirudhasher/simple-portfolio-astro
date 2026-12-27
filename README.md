@@ -3,7 +3,7 @@
 Is a free and open-source portfolio template built with Astro. It's a great starting point for building your own
 portfolio site.
 
-This project leverages **Astro v5**, incorporating the latest features that Astro has to offer.
+This project leverages **Astro v7**, incorporating the latest features that Astro has to offer.
 <p  style="text-align: center;">
   <img style="display: block; margin: 0 auto;" alt="Simple Portfolio Cover preview" src="https://firebasestorage.googleapis.com/v0/b/biography-fa3a3.appspot.com/o/Cover2.webp?alt=media&token=1cd30f91-5738-4d51-bd51-c52fb76152ba"/>
 </p>
@@ -15,9 +15,9 @@ This project leverages **Astro v5**, incorporating the latest features that Astr
 - [VIEW DEMO](https://simple-portfolio.vicbox.dev)
 
 ### Features
-**Now upgraded to Astro v5**: the latest release of Astro.
+**Now upgraded to Astro v7**: the latest release of Astro.
 
-- **Astro v5**: Utilizes the latest features of Astro for a fast and optimized static site.
+- **Astro v7**: Utilizes the latest features of Astro for a fast and optimized static site.
 - **Tailwind CSS**: Includes Tailwind CSS for easy and efficient styling.
 - **ShadCN**: Implements ShadCN components for a modern and cohesive design system.
 - **TypeScript**: Written in TypeScript for type safety and better developer tooling.
@@ -46,8 +46,8 @@ Follow these steps to set up the project locally.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (version 18 or higher recommended)
-- npm (usually comes with Node.js)
+- [Node.js](https://nodejs.org/) 26 or higher (run `nvm use` to pick up `.nvmrc`)
+- npm 12 or higher (`npm install -g npm@latest`)
 
 ### Installation
 
@@ -399,42 +399,34 @@ typically exports an array of objects or strings that are consumed by various co
 
 ## Customization and  Styling
 
-Styles can be customized in the `tailwind.config.js` file
-and add your custom styles in the `src/styles/globals.css`.
+Tailwind CSS v4 is configured in CSS, so there is no `tailwind.config` file. Theme colors live in the `@theme` block of
+`src/styles/globals.css`, along with the custom styles:
 
-To customize the colors, you can edit the theme section in the `tailwind.config.js` file.
+```css
+@theme {
+    /* Light mode colors */
+    --color-light-theme: #E9EBEC;
+    --color-primary-light: #FBD144;
+    --color-primary-hover-light: #FFE071;
 
-```javascript
-module.exports = {
-  theme: {
-    extend: {
-        colors: {
-            // Light mode colors
-            'light-theme': '#E9EBEC', // Background color for light mode
-            'primary-light': '#FBD144', // Primary color for light mode
-            'primary-hover-light': '#FFE071', // Primary hover color for light mode
+    /* Dark mode colors */
+    --color-dark-theme: #0C151D;
+    --color-primary-dark: #FFE071;
+    --color-primary-hover-dark: #FBD144;
 
-            // Dark mode colors
-            'dark-theme': '#0C151D', // Background color for dark mode
-            'primary-dark': '#FFE071', // Primary color for dark mode
-            'primary-hover-dark': '#FBD144', // Primary hover color for dark mode
-            'n200': '#d7d9da', // Text color for dark mode
-
-            // Neutrals
-            'n900': '#222222', // this is the color for the Navbar and other elements
-            'n700': '#171F26', // Text color for light mode
-            'n500': '#555555', // Text color secundary texts, borders, etc
-        },
-    },
-  },
-};
+    /* Neutrals */
+    --color-n200: #d7d9da;
+    --color-n500: #555555;
+    --color-n700: #171F26;
+    --color-n900: #222222;
+}
 ```
 
 ---
 
 ## Deployment
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/vito8916/simple-portfolio.git#NODE_VERSION=20)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/vito8916/simple-portfolio.git#NODE_VERSION=26)
 
 Or follow the steps below:
 
@@ -473,6 +465,12 @@ Or follow the steps below:
 - Added a changelog section to the README file.
 - Refactored Layout component and other pages.
 - Added two example blog post that help you how to change some things in this template.
+
+### v2.0.0
+
+- Upgraded to Astro v7, Tailwind CSS v4, React 19 and Node 26.
+- Moved the Tailwind configuration into `src/styles/globals.css`.
+- Social share images now use absolute URLs.
 
 ---
 ## Contributing

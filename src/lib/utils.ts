@@ -23,5 +23,6 @@ export const formatDatetime = (datetime: any) => {
   return d.toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
+    timeZone: 'UTC', // dates are plain YYYY-MM-DD; avoid shifting a month in western timezones
   });
 };

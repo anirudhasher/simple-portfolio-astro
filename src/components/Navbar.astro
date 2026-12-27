@@ -8,11 +8,12 @@ import {menu} from "../data/menu";
 // config import
 import {SITE} from "../config";
 
-const pathname = Astro.url.pathname;
+// Built pages end in a slash (/blog/), menu links don't (/blog)
+const pathname = Astro.url.pathname.replace(/(.)\/$/, '$1');
 ---
 
 <nav class="bg-white dark:bg-n700 fixed w-full z-20 top-0 start-0 " id="menu">
-    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <div class="max-w-7xl flex flex-wrap items-center justify-between mx-auto p-4">
         <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse">
             <Icon name={SITE.logo} width={40} height={40}/>
             <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">
@@ -21,7 +22,7 @@ const pathname = Astro.url.pathname;
         </a>
         <div class="flex md:order-1 space-x-3 md:space-x-0 rtl:space-x-reverse">
             <button id="btn-menu" data-collapse-toggle="navbar-sticky" type="button"
-                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-hidden focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
                     aria-controls="navbar-sticky" aria-expanded="false">
                 <span class="sr-only">Open main menu</span>
                 <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -41,7 +42,8 @@ const pathname = Astro.url.pathname;
                                         class:list={{
                                             ["block py-2 px-3 rounded md:p-0"]: true,
                                             ["active"]: pathname === item.href,
-                                        }}>{item.label}
+                                        }}
+                                        aria-current={pathname === item.href ? "page" : undefined}>{item.label}
                                 </a>
                             </li>
                     ))
@@ -52,6 +54,8 @@ const pathname = Astro.url.pathname;
 </nav>
 
 <style>
+    @reference "../styles/globals.css";
+
     .active {
         @apply
         text-light-theme
@@ -69,18 +73,12 @@ const pathname = Astro.url.pathname;
 </style>
 
 <script>
-    function toggleNav() {
-        // Toggle menu
-        const btnMenu = document.getElementById('btn-menu');
-        const navbar = document.getElementById('navbar-sticky');
+    // Delegated on document, so it keeps working after view transitions swap the page
+    document.addEventListener('click', (event) => {
+        const button = (event.target as Element).closest('#btn-menu');
+        if (!button) return;
 
-        btnMenu?.addEventListener('click', function () {
-            navbar?.classList.toggle('hidden');
-        });
-    }
-
-    toggleNav();
-
-    // Runs on view transitions navigation
-    document.addEventListener("astro:after-swap", toggleNav);
+        const isHidden = document.getElementById('navbar-sticky')?.classList.toggle('hidden');
+        button.setAttribute('aria-expanded', String(!isHidden));
+    });
 </script>

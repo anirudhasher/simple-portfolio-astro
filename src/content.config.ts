@@ -1,12 +1,13 @@
 // 1. Import utilities from `astro:content`
-import {defineCollection, reference, z} from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
+import { z } from 'astro/zod';
 
 // 2. Import loader(s)
 import { glob } from 'astro/loaders';
 
 // 3. Define your collection(s)
 const posts = defineCollection({
-    loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/posts' }),
+    loader: glob({ pattern: ['*.md', '*.mdx'], base: './src/content/posts' }),
     schema: ({ image }) => z.object({
         author: z.string().optional(),
         publishDate: z.date(),
@@ -32,9 +33,9 @@ const projects = defineCollection({
         url: z.string(),
         cover: image(),
         tags: z.array(z.string()),
-        ogImage: z.string()
+        ogImage: image(),
     }),
 });
 
 // 4. Export a single `collections` object to register your collection(s)
-export const collections = {  projects, posts };
+export const collections = { projects, posts };

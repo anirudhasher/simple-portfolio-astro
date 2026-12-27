@@ -1,52 +1,77 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+    /* Light mode colors */
+    --color-light-theme: #E9EBEC;
+    --color-primary-light: #FBD144;
+    --color-primary-hover-light: #FFE071;
+
+    /* Dark mode colors */
+    --color-dark-theme: #0C151D;
+    --color-primary-dark: #FFE071;
+    --color-primary-hover-dark: #FBD144;
+
+    /* Neutrals */
+    --color-n200: #d7d9da;
+    --color-n500: #555555;
+    --color-n700: #171F26;
+    --color-n900: #222222;
+}
+
+/* Centered page column */
+@utility container {
+    max-width: 620px;
+    margin-inline: auto;
+    padding-inline: 2rem;
+}
+
 @layer base {
-    :root {
-        --radius: 0.5rem
+    button:not(:disabled) {
+        cursor: pointer;
     }
 }
 
 main {
-    @apply flex-grow;
+    flex-grow: 1;
 }
 
 /* Base prose styling */
 /* Customize .prose directly */
 .prose {
-    color: theme('colors.n700');
-    --tw-prose-headings: theme('colors.n700');
-    --tw-prose-p: theme('colors.n700');
-    --tw-prose-a: theme('colors.primary-light');
-    --tw-prose-a-hover: theme('colors.primary-hover-light');
-    --tw-prose-blockquote: theme('colors.n500');
-    --tw-prose-figcaption: theme('colors.n500');
-    --tw-prose-strong: theme('colors.n700');
-    --tw-prose-code: theme('colors.n700');
-    --tw-prose-ol: theme('colors.n700');
-    --tw-prose-ul: theme('colors.n700');
-    --tw-prose-li-marker: theme('colors.n500');
-    --tw-prose-img: theme('colors.n700');
-    --tw-prose-hr: theme('colors.n500');
+    color: var(--color-n700);
+    --tw-prose-headings: var(--color-n700);
+    --tw-prose-p: var(--color-n700);
+    --tw-prose-a: var(--color-primary-light);
+    --tw-prose-a-hover: var(--color-primary-hover-light);
+    --tw-prose-blockquote: var(--color-n500);
+    --tw-prose-figcaption: var(--color-n500);
+    --tw-prose-strong: var(--color-n700);
+    --tw-prose-code: var(--color-n700);
+    --tw-prose-ol: var(--color-n700);
+    --tw-prose-ul: var(--color-n700);
+    --tw-prose-li-marker: var(--color-n500);
+    --tw-prose-img: var(--color-n700);
+    --tw-prose-hr: var(--color-n500);
 }
 
 /* Dark mode customization */
 @media (prefers-color-scheme: dark) {
     .prose {
-        color: theme('colors.n200');
-        --tw-prose-headings: theme('colors.light-theme');
-        --tw-prose-p: theme('colors.light-theme');
-        --tw-prose-a: theme('colors.primary-dark');
-        --tw-prose-a-hover: theme('colors.primary-hover-dark');
-        --tw-prose-blockquote: theme('colors.n500');
-        --tw-prose-figcaption: theme('colors.light-theme');
-        --tw-prose-strong: theme('colors.light-theme');
-        --tw-prose-code: theme('colors.light-theme');
-        --tw-prose-ol: theme('colors.light-theme');
-        --tw-prose-ul: theme('colors.light-theme');
-        --tw-prose-li-marker: theme('colors.n500');
-        --tw-prose-img: theme('colors.light-theme');
-        --tw-prose-hr: theme('colors.n500');
+        color: var(--color-n200);
+        --tw-prose-headings: var(--color-light-theme);
+        --tw-prose-p: var(--color-light-theme);
+        --tw-prose-a: var(--color-primary-dark);
+        --tw-prose-a-hover: var(--color-primary-hover-dark);
+        --tw-prose-blockquote: var(--color-n500);
+        --tw-prose-figcaption: var(--color-light-theme);
+        --tw-prose-strong: var(--color-light-theme);
+        --tw-prose-code: var(--color-light-theme);
+        --tw-prose-ol: var(--color-light-theme);
+        --tw-prose-ul: var(--color-light-theme);
+        --tw-prose-li-marker: var(--color-n500);
+        --tw-prose-img: var(--color-light-theme);
+        --tw-prose-hr: var(--color-n500);
     }
 }
 
@@ -63,22 +88,24 @@ main {
     animation: linkedin 2s infinite both cubic-bezier(1, -.08, 0, 1.12);
 }
 
-/* Code Block Styles */
-pre {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    padding: 1.25rem 0;
-    background: transparent;
-    overflow-x: auto;
-}
+/* Code block defaults. In the base layer so .prose can override them. */
+@layer base {
+    pre {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        padding: 1.25rem 0;
+        background: transparent;
+        overflow-x: auto;
+    }
 
-code {
-    display: block;
-    padding: 0 1.5rem;
-    width: fit-content;
-    min-width: 100%;
-    line-height: 1.7;
-    font-size: 0.875rem;
-    transition: color 0.5s;
+    code {
+        display: block;
+        padding: 0 1.5rem;
+        width: fit-content;
+        min-width: 100%;
+        line-height: 1.7;
+        font-size: 0.875rem;
+        transition: color 0.5s;
+    }
 }

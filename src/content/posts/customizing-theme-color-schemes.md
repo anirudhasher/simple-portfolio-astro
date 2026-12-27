@@ -19,10 +19,8 @@ Astro Simple Portfolio provides a straightforward way to adapt to your system’
 ## Table of Contents
 
 1. [Introduction to System-Preferred Light & Dark Mode](#introduction-to-system-preferred-light--dark-mode)
-2. [Enabling or Disabling Dark Mode Support](#enabling-or-disabling-dark-mode-support)
-3. [Updating Tailwind Config](#updating-tailwind-config)
-4. [Testing Your Changes](#testing-your-changes)
-5. [Additional Tips & Best Practices](#additional-tips--best-practices)
+2. [Updating Theme Colors](#updating-theme-colors)
+3. [Testing Your Changes](#testing-your-changes)
 
 ---
 
@@ -36,26 +34,27 @@ By default, **Astro Simple Portfolio** detects your system preference using the 
 No extra toggle or button is included in this template—**the theme switch happens automatically** based on the user’s system settings.
 
 
-## Updating Tailwind Config
-Tailwind uses color variables to define how your site looks in light and dark mode. You can modify these variables in tailwind.config.mjs. Below is an example snippet:
+## Updating Theme Colors
+Tailwind uses color variables to define how your site looks in light and dark mode. You can modify these variables in the `@theme` block of `src/styles/globals.css`. Below is an example snippet:
 
-```js
-// file: tailwind.config.mjs
-colors: {
-// Light mode colors
-'light-theme': '#E9EBEC',
-'primary-light': '#FBD144',
-'primary-hover-light': '#FFE071',
+```css
+/* file: src/styles/globals.css */
+@theme {
+    /* Light mode colors */
+    --color-light-theme: #E9EBEC;
+    --color-primary-light: #FBD144;
+    --color-primary-hover-light: #FFE071;
 
-// Dark mode colors
-'dark-theme': '#0C151D',
-'primary-dark': '#FFE071',
-'primary-hover-dark': '#FBD144',
+    /* Dark mode colors */
+    --color-dark-theme: #0C151D;
+    --color-primary-dark: #FFE071;
+    --color-primary-hover-dark: #FBD144;
 
-// Neutrals
-'n900': '#222222',
-'n700': '#171F26',
-'n500': '#555555',
+    /* Neutrals */
+    --color-n200: #d7d9da;
+    --color-n500: #555555;
+    --color-n700: #171F26;
+    --color-n900: #222222;
 }
 ```
 ### Changing the Default Palette
