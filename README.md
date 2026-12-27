@@ -1,486 +1,181 @@
-# Astro Simple Portfolio
+# Simple Portfolio
 
-Is a free and open-source portfolio template built with Astro. It's a great starting point for building your own
-portfolio site.
+A personal portfolio site with project pages, a blog and a résumé section. Built with Astro and generated as static HTML.
 
-This project leverages **Astro v7**, incorporating the latest features that Astro has to offer.
-<p  style="text-align: center;">
-  <img style="display: block; margin: 0 auto;" alt="Simple Portfolio Cover preview" src="https://firebasestorage.googleapis.com/v0/b/biography-fa3a3.appspot.com/o/Cover2.webp?alt=media&token=1cd30f91-5738-4d51-bd51-c52fb76152ba"/>
-</p>
+Based on [Astro Simple Portfolio](https://github.com/vito8916/simple-portfolio) by Victor Alvarado.
 
-<a href="https://astro.build"><img src="https://astro.badg.es/v2/built-with-astro/tiny.svg" alt="Built with Astro" width="120" height="20"></a>
+## Stack
 
-## 🔥 DEMO
+| Tool | Version | Used for |
+|---|---|---|
+| [Astro](https://astro.build) | 7 | Pages, content, build |
+| [Tailwind CSS](https://tailwindcss.com) | 4 | Styling |
+| [React](https://react.dev) with [shadcn/ui](https://ui.shadcn.com) | 19 | Homepage tabs, button and badge |
+| [TypeScript](https://www.typescriptlang.org) | 6 | Type checking |
+| Node.js / npm | 26 / 12 | Tooling |
 
-- [VIEW DEMO](https://simple-portfolio.vicbox.dev)
+TypeScript stays on 6 until `@astrojs/check` supports 7.
 
-### Features
-**Now upgraded to Astro v7**: the latest release of Astro.
+## Getting started
 
-- **Astro v7**: Utilizes the latest features of Astro for a fast and optimized static site.
-- **Tailwind CSS**: Includes Tailwind CSS for easy and efficient styling.
-- **ShadCN**: Implements ShadCN components for a modern and cohesive design system.
-- **TypeScript**: Written in TypeScript for type safety and better developer tooling.
-- **React Components**: Supports React components to provide a familiar component-based development workflow.
-- **MDX Support**: Includes MDX support for writing content with Markdown and JSX.
+With [nvm](https://github.com/nvm-sh/nvm) installed:
 
-### Figma Design
+```sh
+git clone https://github.com/anirudhasher/simple-portfolio-astro.git
+cd simple-portfolio-astro
+nvm install                  # uses the version in .nvmrc
+npm install -g npm@latest    # Node 26 ships with npm 11
+npm install
+npm run dev
+```
 
-This project is based on the following Figma
-design: [Simple Resume Portfolio](https://www.figma.com/community/file/1213010685692032886/simple-resume-portfolio).
+Then open <http://localhost:4321>.
 
-## Table of Contents
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the dev server |
+| `npm run build` | Type-checks, then builds the site into `dist/` |
+| `npm run preview` | Serves the built site locally |
 
-- [Getting Started](#getting-started)
-- [Configuration](#configuration)
-- [Project Structure](#project-structure)
-- [Customization](#customization-and--styling)
-- [Deployment](#deployment)
-- [Changelog](#changelog)
-- [Contributing](#contributing)
-- [License](#license)
+The dev server may keep running in the background. Use `npx astro dev status` to find it and `npx astro dev stop` to stop it.
 
-## Getting Started
+## Make it yours
 
-Follow these steps to set up the project locally.
+| To change | Edit |
+|---|---|
+| Name, job title, bio, stats, email, LinkedIn | `ME` in `src/config.ts` |
+| Domain, default title and description, logo text | `SITE` in `src/config.ts` |
+| Social links | `SOCIALS` in `src/config.ts` |
+| Work history | `src/data/Jobs.ts` |
+| Education | `src/data/education.ts` |
+| Skills | `src/data/hardSkills.ts`, `src/data/softSkills.ts` |
+| Languages | `src/data/languages.ts` |
+| Navigation menu | `src/data/menu.ts` |
+| Profile photo | Add it to `src/assets/`, then set `ME.profileImage` to the file name |
+| CV | Replace `public/resume.pdf` |
+| Browser tab titles | The `title` in `src/pages/index.astro`, `src/pages/projects/index.astro` and `src/pages/blog/index.astro` |
+| Footer | `src/components/Footer.astro` |
+| Favicon and default share image | `public/favicon.png`, `public/og-image.webp` |
 
-### Prerequisites
+Set `SITE.website` to your real domain before deploying. The sitemap, canonical links and share images all use it.
 
-- [Node.js](https://nodejs.org/) 26 or higher (run `nvm use` to pick up `.nvmrc`)
-- npm 12 or higher (`npm install -g npm@latest`)
+**Icons** are SVG files in `src/icons/`, referenced by file name without `.svg`. Before showing a social link, check that its icon exists there: the hidden Facebook entry has no icon file, and the hidden TikTok entry should use `tiktok-fill`.
 
-### Installation
+**Dates** in `src/data/` are `"YYYY-MM-DD"` strings. For a current role or course, set `currentJob` or `currentUni` to `true` to show "Present".
 
-1. **Clone the repository:**
+## Adding content
 
-    ```sh
-    git clone <repository-url>
-    cd astro-simple-portfolio
-    ```
+The file name becomes the URL: `src/content/projects/my-app.mdx` is served at `/projects/my-app`. Image paths are relative to the content file, and the build fails if a required field or image is missing.
 
-2. **Install dependencies:**
+### Projects
 
-    ```sh
-    npm install
-    ```
+Add an `.mdx` file to `src/content/projects/`. All of these fields are required:
 
-3. **Start the development server:**
-
-    ```sh
-    npm run dev
-    ```
-
-This will start the Astro development server. Open a browser and visit `http://localhost:4321` to see the site.
-
-## Project Structure
-
-| File/Folder      | Description                                                                                    |
-|------------------|------------------------------------------------------------------------------------------------|
-| `src/assets`     | Contains images and other assets used in the project.                                          |
-| `src/components` | Contains React components used in the project.                                                 |
-| `src/content`    | Contains the content for the site, such as projects, experiences, and educational information. |
-| `src/data`       | Contains data files for the site, such as jobs, education, and skills.                         |
-| `src/icons`      | Contains SVG icons used in the project.                                                        |
-| `src/layouts`    | Contains the layout components for the site.                                                   |
-| `src/pages`      | Contains the pages for the site.                                                               |
-| `src/styles`     | Contains global styles for the site.                                                           |
-| `src/config.ts`  | Contains configurations for the site.                                                          |
-| `src/lib`        | Contains utility functions used in the project.                                                |
-| `public`         | Contains static files such as images, favicons, and other assets.                              |
-
-
-## Configuration
-
-To configure the project, you can edit the following files:
-
-### `src/config.ts`
-
-This file contains several configurations for the site such as the site title, description, other metadata and your
-personal details. This file has three main sections:
-
-- SITE
-- ME
-- SOCIAL
-
-Those sections are arrays of objects that contain the following properties:
-
-#### SITE
-
-table explaining the properties of each object:
-
-| Property    | Type   | Description                                            |
-|-------------|--------|--------------------------------------------------------|
-| website     | string | The URL of your site.                                  |
-| title       | string | The title of your site.                                |
-| description | string | A brief description of your site.                      |
-| tags        | string | Keywords related to your site.                         |
-| ogImage     | string | The image used when sharing your site on social media. |
-| logo        | string | The logo used for your site.                           |
-| logoText    | string | The text used for the logo.                            |
-| lang        | string | The language of your site.                             |
-| favicon     | string | The icon used for your site.                           |
-| repository  | string | The URL of the repository for your site.               |
-| author      | string | The author of the site.                                |
-| profile     | string | The url of the online profile of the author.           |
-
-#### Example:
-
-```typescript
-export const SITE = {
-    website: "https://vicbox.dev/projects/simple-portfolio", // replace this with your deployed domain
-    title: "Simple Portfolio",
-    description: "A simple but beautiful portfolio created with Astro",
-    tags: ["portfolio", "Resume cv", "Astro"],
-    ogImage: "/og-image.webp",
-    logo: "logo",
-    logoText: "SPortfolio",
-    lang: "en",
-    favicon: "/favicon.png",
-    repository: "https://github.com/vito8916/simple-portfolio.git",
-    author: "Victor Alvarado",
-    profile: "https://victoralvarado.dev/",
-}
-````
-
+```yaml
 ---
-
-#### ME
-
-table explaining the properties of each object:
-
-| Property     | Type   | Description                                                             |
-|--------------|--------|-------------------------------------------------------------------------|
-| name         | string | Your name.                                                              |
-| profession   | string | Your profession.                                                        |
-| profileImage | string | The image used for your profile.                                        |
-| profileFacts | object | An array of objects with the description and value of the fact.         |
-| about        | string | A brief description about you.                                          |
-| contactInfo  | object | An array of objects with the email, linkedin, and resumeDoc properties. |
-
-#### Example:
-
-```typescript
-export const ME = {
-    name: "John Doe",
-    profession: "Software Engineer | Full Stack Developer",
-    profileImage: "pp.png",
-    profileFacts: [
-        {
-            value: 10,
-            description: "Years of Experience"
-        },
-        {
-            value: 5,
-            description: "Completed Projects"
-        },
-        {
-            value: 4,
-            description: "Satisfied Clients"
-        }
-    ],
-    contactInfo: {
-        email: "vicbox.dev@vicbox.dev",
-        linkedin: "https://www.linkedin.com/in/victor-alvaradohn",
-        resumeDoc: "resume.pdf",
-    },
-    aboutMe: "I am a software engineer with a passion for web development. I have experience in building web " + "applications using modern technologies. I am a self-taught developer who enjoys learning new things and " + "sharing knowledge with others.",
-}
-````
-
----
-
-#### SOCIAL
-
-In this section, you can add your social media profiles. Each object should have the following properties:
-
-- `name`: The name of the social media platform.
-- `url`: The URL of your profile on that platform.
-- `icon`: The icon used for the social media platform. By default, the project already have the most common social media
-  platforms. If you want to add a new one, you should add the icon in SVG format in the `src/icons` directory.
-- `show`: A boolean value to show or hide the social media platform. I recommend to hide the platforms that you don't
-  have a profile and also have as maximum 4 social media platforms.
-
-If you have configured the project correctly, you should see something like this:
-
-![Personal Info Section](https://firebasestorage.googleapis.com/v0/b/biography-fa3a3.appspot.com/o/Screenshot%202024-11-22%20at%2018.39.59.png?alt=media&token=444bf708-da0a-4e19-8104-d5d071d73c53)
-
-And also the Meta Tags in the Head of the HTML should be working correctly.
-
----
-
-## Add your projects, experiences, and educational information
-
-
-### Projects (as a Content Collection)
-
-For projects, we are going to use the `src/content/projects` directory. Each project is a separate `.mdx` or `.md` file in this
-directory. The file should have the following structure:
-
-| Property   | Type     | Description                                                                                   |
-|------------|----------|-----------------------------------------------------------------------------------------------|
-| title      | string   | The title of the project.                                                                     |
-| summary    | string   | A brief description of the project.                                                           |
-| tags       | string[] | An array of tags related to the project.                                                      |
-| startDate  | Date     | The start date of the project.                                                                |
-| endDate    | Date     | The end date of the project.                                                                  |
-| url        | string   | The URL of the project to show a demo or more information.                                    |
-| cover      | string   | An image to show in the project card.                                                         |
-| ogImage    | string   | An image to show when sharing the project on social media.                                    |                                    |
-
-
-#### Example frontMatter:
-
-```md
----
-title: ProAccountant Website
-summary: Professional Accounting Services Website built with Next.js, Tailwind CSS, TypeScript, and ShadCN. The site showcases accounting services, features a contact form, and offers a blog section to establish the accountant as an authority in the field.
+title: My App
+summary: One or two sentences about the project.
 tags:
-    - React
-    - Next.js
-    - ContentFull
-    - Motion
-    - Tailwind
-startDate: 2024-04-07
-endDate: 2024-04-09
-author: Victor Alvarado
-url: https://google.com
-cover: './images/pro-accountant/accnt.webp'
-ogImage: './images/pro-accountant/accnt.webp'
+  - React
+  - Tailwind
+startDate: 2026-01-15
+endDate: 2026-03-01
+url: https://example.com
+cover: './images/my-app/cover.webp'
+ogImage: './images/my-app/cover.webp' # shown when the page is shared
 ---
 ```
-If you plan to add images to the project, you should place them in the `src/content/projects/images/` directory.
-For a better organization, I recommend creating a separate folder inside `images/` for each project.
 
+### Blog posts
+
+Add an `.md` or `.mdx` file to `src/content/posts/`:
+
+```yaml
 ---
-
-### Jobs (as array of objects file)
-
-### `/src/data/Jobs.ts`
-
-Contains the work experience you want to showcase. It's an array of objects where each object represents a job you have
-held.
-
-table explaining the properties of each object:
-
-| Property    | Type     | Description                                                           |
-|-------------|----------|-----------------------------------------------------------------------|
-| title       | string   | The title of the job.                                                 |
-| startDate   | Date     | The start date of the job.                                            |
-| endDate     | Date     | The end date of the job.                                              |
-| company     | string   | The name of the company.                                              |
-| location    | string   | The location of the company.                                          |
-| description | string   | A brief description of the job.                                       |
-| goals       | string[] | An array of goals or achievements during the job.                     |
-| currentJob  | boolean  | A boolean value to indicate if you are currently working in this job. |
-
-
-#### Example:
-
-```typescript
-const workExperience: WorkExperience[] = [
-    {
-        title: "Frontend Developer",
-        startDate: "2020-03-10",
-        endDate: "", // Leave empty if you are currently working here
-        company: "Google Inc",
-        location: "United States",
-        description: "Developed and maintained web applications using React, NextJs, and Tailwind CSS.",
-        goals: [
-            "Developed and maintained web applications using React, NodeJs, and MongoDB.",
-            "Worked with the team to develop and maintain web applications using React, NodeJs, and MongoDB.",
-            "Created and maintained web applications using React, NodeJs, and MongoDB.",
-        ],
-        currentJob: true,
-    },
-    // Add more jobs as needed
-];
-
-export default workExperience;
+title: My first post
+description: A short summary for the blog list and search results.
+publishDate: 2026-01-15T09:00:00Z
+tags:
+  - general
+cover:
+  src: './images/my-first-post/cover.webp'
+  alt: 'Describe the image' # optional
+---
 ```
 
-For better results, I highly recommend using Action Verbs to describe your achievements and responsibilities. Here are
-some examples:
+The fields are defined in `src/content.config.ts`.
 
-- "Developed and maintained web applications using React, Node.Js, and MongoDB.",
-- "Worked with the team to develop and maintain web applications using React, Node.Js, and MongoDB.",
-- "Created and maintained web applications using React, NodeJ.s, and MongoDB."
+## Styling
 
-Read more about Action
-Verbs [here](https://www.coursera.org/articles/resume-action-words?utm_content=pmax_promo-q4-2024-latam_65percent_courseraplus-annual&utm_medium=sem&utm_source=gg&utm_campaign=B2C_LATAM_special_coursera_FTCOF_courseraplus_pmax-promo-2024Q4-LATAM&campaignid=21877631985&adgroupid=&device=c&keyword=&matchtype=&network=x&devicemodel=&adposition=&creativeid=&hide_mobile_promo&gad_source=1&gclid=CjwKCAiA9IC6BhA3EiwAsbltOGYQZ5rp2focKXMltxHN6IAI55pqOTu_FP1kdh0A121Kfe05A_ZY5xoCRQ4QAvD_BwE).
+Tailwind 4 is configured in CSS, so there is no `tailwind.config` file. Colors are in the `@theme` block of `src/styles/globals.css`:
 
----
+| Color | Used for |
+|---|---|
+| `light-theme`, `dark-theme` | Page background |
+| `primary-light`, `primary-dark` | Accent color |
+| `primary-hover-light`, `primary-hover-dark` | Accent color on hover |
+| `n200`, `n500`, `n700`, `n900` | Text and surfaces |
 
-### Education (as array of objects file)
+Each one becomes a set of utility classes, such as `bg-primary-light` or `text-n700`. Dark mode follows the visitor's system setting.
 
-### `/src/data/education.ts`
+If you use `@apply` in an Astro `<style>` block, start the block with `@reference "../styles/globals.css";` (adjust the path to the file).
 
-Holds the details regarding your educational background.
+## Project structure
 
-table explaining the properties of each object:
-
-| Property    | Type    | Description                                                               |
-|-------------|---------|---------------------------------------------------------------------------|
-| title       | string  | The title of the degree or course.                                        |
-| startDate   | Date    | The start date of the degree or course.                                   |
-| endDate     | Date    | The end date of the degree or course.                                     |
-| school      | string  | The name of the school or university.                                     |
-| location    | string  | The location of the school or university.                                 |
-| description | string  | A brief description of the degree or course.                              |
-| currentUni  | boolean | A boolean value to indicate if you are currently studying in this school. |
-
-
-#### Example:
-
-```typescript
-const education = [
-    {
-        title: "General English",
-        startDate: "2024-09-01",
-        endDate: "2025-06-01", // Leave empty if you are currently studying here
-        school: "UCD ELA",
-        location: "Ireland",
-        description: "Studied English as a second language.",
-        currentUni: false, // Set to true if you are currently studying here
-    },
-    // Add more education entries as needed
-];
-
-export default education;
+```text
+public/              Files served as they are (CV, favicon, share image)
+src/
+  assets/            Images optimized at build time
+  components/        Astro and React components
+  content/           Projects and blog posts
+  data/              Work history, education, skills, menu
+  icons/             SVG icons
+  layouts/           Shared page layout and meta tags
+  lib/               Helper functions
+  pages/             Routes
+  styles/            Global styles and theme colors
+  config.ts          Site and profile settings
+  content.config.ts  Content fields
 ```
----
-
-### Hard Skills (as array of objects file)
-
-`/src/data/hardSkills.ts`
-
-Contains a list of skills you possess.
-
-Example structure:
-
-```typescript
-const Hardskills = [
-    {
-        name: "AstroJs",
-        description: "My favorite static site generator for building modern websites",
-        icon: "astro_dark"
-    }
-    // Add more hard skills as needed
-];
-
-export default skills;
-```
-
----
-
-### Soft Skills (as array of objects file)
-
-`/src/data/softSkills.ts`
-
-Contains a list of skills you possess.
-
-Example structure:
-
-```typescript
-const Hardskills = [
-    {
-        name: "AstroJs",
-        icon: "astro_dark"
-    }
-    // Add more hard skills as needed
-];
-
-export default skills;
-```
-
-You can add, edit, or remove entries from these files to customize the content presented on your portfolio. Each file
-typically exports an array of objects or strings that are consumed by various components in the project.
-
----
-
-## Customization and  Styling
-
-Tailwind CSS v4 is configured in CSS, so there is no `tailwind.config` file. Theme colors live in the `@theme` block of
-`src/styles/globals.css`, along with the custom styles:
-
-```css
-@theme {
-    /* Light mode colors */
-    --color-light-theme: #E9EBEC;
-    --color-primary-light: #FBD144;
-    --color-primary-hover-light: #FFE071;
-
-    /* Dark mode colors */
-    --color-dark-theme: #0C151D;
-    --color-primary-dark: #FFE071;
-    --color-primary-hover-dark: #FBD144;
-
-    /* Neutrals */
-    --color-n200: #d7d9da;
-    --color-n500: #555555;
-    --color-n700: #171F26;
-    --color-n900: #222222;
-}
-```
-
----
 
 ## Deployment
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/vito8916/simple-portfolio.git#NODE_VERSION=26)
+Run `npm run build` and upload `dist/` to any static host. On Netlify, Vercel or similar, use:
 
-Or follow the steps below:
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Node version:** 26
 
-1. **Build the project:**
+The site expects to be served from the root of a domain, not a subfolder.
 
-    ```sh
-    npm run build
-    ```
+## Dependency overrides
 
-   This will generate the static files in the `dist` directory.
+`package.json` has an `overrides` section that applies security fixes to packages used by SVGO and `@tailwindcss/typography`. When updating dependencies, try removing it and running `npm install` and `npm audit`. If the audit is clean, it is no longer needed.
 
-2. **FTP Deployment:**
-
-   Upload the contents of the `dist` directory to your web server using FTP.
-
-3. **Vercel Deployment:**
-
-   Follow the steps on the [Vercel website](https://vercel.com/docs) to deploy your Astro project.
-
-4. **GitHub Pages Deployment:**
-
-   You can also deploy to GitHub Pages by pushing the `dist` folder to the `gh-pages` branch of your repository.
-
----
+Avoid `npm audit fix --force`, which can downgrade Astro.
 
 ## Changelog
 
-### v1.0.0
+### 2.0.0
 
-- Upgraded from Astro v5 beta to v5 stable.
-- Initial release with Astro v5.
-
-### v1.1.0
-
-- Added Blog feature. Now you can add your blog posts in the `src/content/posts` directory.
-- Added a changelog section to the README file.
-- Refactored Layout component and other pages.
-- Added two example blog post that help you how to change some things in this template.
-
-### v2.0.0
-
-- Upgraded to Astro v7, Tailwind CSS v4, React 19 and Node 26.
+- Upgraded to Astro 7, Tailwind CSS 4, React 19 and Node 26.
 - Moved the Tailwind configuration into `src/styles/globals.css`.
-- Social share images now use absolute URLs.
+- Fixed the navigation highlight, back button, CV download, contents links, share images and résumé dates.
 
----
-## Contributing
+### 1.1.0
 
-[GitHub Repository](https://github.com/vito8916/simple-portfolio.git)
+- Added the blog, with two example posts.
+- Refactored the layout and pages.
 
-Contributions are welcome! Please submit a pull request or open an issue to discuss changes.
+### 1.0.0
 
----
+- Initial release with Astro 5.
+
+## Credits
+
+- Original template: [Victor Alvarado](https://github.com/vito8916/simple-portfolio)
+- Design: [Simple Resume Portfolio](https://www.figma.com/community/file/1213010685692032886/simple-resume-portfolio) on Figma
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+[MIT](LICENSE)
